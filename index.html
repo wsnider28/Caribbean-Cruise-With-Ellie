@@ -1,382 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3550">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Road Trip">
-<meta name="theme-color" content="#0d3352">
+<meta name="apple-mobile-web-app-title" content="Cruise">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Great Western Road Trip</title>
+
+<title>Caribbean Cruise Itinerary</title>
+<meta name="claude:search" content="A day-by-day itinerary for an eight-day Caribbean cruise, laid out as tappable day cards with times, plans, booking status and map buttons. Today's date is highlighted during the trip. Ends with a booking checklist. Similar to a trip planner or travel itinerary app.">
 <style>
-:root{--ocean:#1a4a6b;--forest:#2d5a3d;--rust:#c0622a;--cream:#faf7f2;--ink:#1c1c1c;--mist:#8fa8b8;--mtg:#8b1a1a;--card:#fff;--border:#e8e4dc;}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.5;}
-.hdr{background:linear-gradient(160deg,#1e6494 0%,#0d3352 100%);color:white;padding:52px 16px 12px;position:sticky;top:0;z-index:100;}
-.hdr-inner{display:flex;align-items:center;gap:12px;}
-.hdr-icon{width:48px;height:48px;border-radius:11px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.3);}
-.hdr-text{flex:1;min-width:0;}
-.hdr h1{font-size:17px;font-weight:700;color:white;margin-bottom:2px;line-height:1.25;}
-.hdr .sub{font-size:11px;color:#9ec4dd;letter-spacing:.04em;}
-.leg{display:flex;gap:10px;margin-top:7px;flex-wrap:wrap;}
-.li{display:flex;align-items:center;gap:4px;font-size:11px;color:#b8d4e8;}
-.ld{width:8px;height:8px;border-radius:50%;}
-.wrap{padding:10px 10px 60px;max-width:600px;margin:0 auto;}
-.day{margin-bottom:8px;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.1);}
-.day-hdr{display:flex;align-items:stretch;cursor:pointer;}
-.dd{background:var(--ocean);color:white;padding:10px 12px;min-width:78px;display:flex;flex-direction:column;justify-content:center;flex-shrink:0;}
-.dd.L{background:var(--forest);}
-.dd.today-box{background:#c0622a!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.25);}
-.dl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;opacity:.7;font-weight:600;}
-.dn{font-size:17px;font-weight:700;line-height:1;margin:1px 0;}
-.dw{font-size:9px;opacity:.8;text-transform:uppercase;letter-spacing:.06em;}
-.dt{background:var(--card);flex:1;padding:9px 8px 9px 11px;display:flex;align-items:center;gap:6px;min-width:0;border-bottom:1px solid var(--border);}
-.dti{flex:1;min-width:0;}
-.dtx{font-size:13px;font-weight:700;color:var(--ink);line-height:1.3;}
-.tags{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap;}
-.tag{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:10px;white-space:nowrap;}
-.td2{background:#ddeef7;color:#1a4a6b;}.tl{background:#d4e8d9;color:#2d5a3d;}
-.tm{background:#fde8e8;color:#8b1a1a;}.ts{background:#fef3e2;color:#8a5500;}
-.tc{background:#f0ecf7;color:#4a2d7a;}.to{background:#f0f0f0;color:#666;}
-.cv{font-size:22px;color:var(--mist);padding:0 10px;flex-shrink:0;transition:transform .2s;line-height:1;}
-.day.open .cv{transform:rotate(180deg);}
-.db{display:none;background:var(--card);}
-.day.open .db{display:block;}
-.tbl{width:100%;border-collapse:collapse;}
-.tbl tr{border-bottom:1px solid #f2f2f0;}
-.tbl tr:last-child{border-bottom:none;}
-.ti{padding:8px 6px 8px 11px;font-size:11px;font-weight:600;color:var(--mist);white-space:nowrap;vertical-align:top;width:70px;}
-.ic{padding:8px 4px;font-size:14px;vertical-align:top;width:24px;}
-.dc{padding:8px 11px 8px 0;font-size:13px;color:#333;vertical-align:top;line-height:1.45;}
-.dc a{color:var(--ocean);text-decoration:none;font-weight:600;border-bottom:1px dotted #9ec4dd;}
-.dc a:active{color:var(--rust);}
-.mr{background:#fff8f8!important;}.mr .dc{color:var(--mtg);font-weight:600;}.mr .ti{color:#c07070;}
-.or{background:#fafafa!important;}.or .dc{color:#777;font-style:italic;}
-.nr td{padding:4px 11px 8px 89px;font-size:12px;color:#999;font-style:italic;line-height:1.4;background:#fdfcfa;border-top:1px dashed #ececec!important;}
-.mpr{padding:8px 11px 10px;background:#f5f9fd;border-top:1px solid #e4eef7;display:flex;flex-wrap:wrap;gap:6px;}
-.mb{display:inline-block;padding:8px 12px;background:var(--ocean);color:white!important;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.03em;text-decoration:none!important;-webkit-touch-callout:none;}
-.mb.s{background:#4a7a9b;}
+/* VOICE: practical family travel companion, glanceable on a phone in port
+   IDEA: a sibling of the family's Great Western Road Trip page: ship's daily planner as cards
+   PICTURE: the schedule itself; colored date tabs, hanging times
+   COLOUR and TYPE: deep ocean header, sand ground, teal sea days, coral for "today" and warnings; system sans
+   LAYOUT: sticky header with legend, stacked collapsible days, checklist and costs at the end */
+:root{color-scheme:light dark;--ocean:#0f5a7a;--sea:#1f7a73;--coral:#e0623a;--bg:light-dark(#f7f4ee,#0e1a20);--ink:light-dark(#1c1c1c,#e9eef0);--muted:light-dark(#7f97a6,#8fa8b6);--card:light-dark(#ffffff,#16252d);--border:light-dark(#e8e4dc,#243640);--row:light-dark(#f2f2f0,#1d2d36);--body:light-dark(#333,#cfd8dc);--mtg:light-dark(#9b2215,#ff9a85);--warn:light-dark(#fff6f3,#2a1c19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="hdr">
-  <div class="hdr-inner">
-    <img class="hdr-icon" src="data:image/png;base64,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" alt="Road Trip Icon">
-    <div class="hdr-text">
-      <h1>Great Western Road Trip</h1>
-      <div class="sub">Mapleton UT &middot; Tahoe &middot; Redwoods &middot; Oregon &middot; Olympic &middot; Gorge &middot; Boise</div>
-      <div class="leg">
-        <div class="li"><div class="ld" style="background:#6a9ab8"></div>Drive</div>
-        <div class="li"><div class="ld" style="background:#7ab88a"></div>Leisure</div>
-        <div class="li"><div class="ld" style="background:#e8a0a0"></div>⚠️ Meeting</div>
-        <div class="li"><div class="ld" style="background:#f5c97a"></div>Sight</div>
-        <div class="li"><div class="ld" style="background:#c8c8c8"></div>Optional</div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="wrap">
 
-<div class="day" id="d0" data-date="2026-07-06">
-<div class="day-hdr" onclick="tog('d0')">
-<div class="dd" id="dd0"><div class="dl">Day 1</div><div class="dn">Jul 6</div><div class="dw">Mon</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Mapleton, UT → Virginia City, NV → Zephyr Cove RV Park, South Lake Tahoe, NV</div><div class="tags"><span class="tag td2">Drive</span><span class="tag tm">⚠️ Meeting</span><span class="tag ts">Sightseeing</span><span class="tag tc">Overnight</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">6:00 AM</td><td class="ic">🚐</td><td class="dc">Depart Mapleton. Fuel up. I-80 West through Salt Lake City — early start beats northbound commuter traffic.</td></tr>
-<tr><td class="ti">7:30 AM</td><td class="ic">🌆</td><td class="dc">Through Salt Lake City.</td></tr>
-<tr><td class="ti">~8:00 AM</td><td class="ic">⏰</td><td class="dc"><strong>Cross into Pacific Time at Wendover, NV.</strong> Clocks go back 1 hour. Your 4pm meeting is at 5pm Mountain — on Pacific Time for the rest of the trip.</td></tr>
-<tr><td class="ti">11:30 AM</td><td class="ic">⛽</td><td class="dc">Elko or Battle Mountain — fuel, quick stretch.</td></tr>
-<tr><td class="ti">1:30 PM</td><td class="ic">🏙️</td><td class="dc">Reno — fuel. Take I-580 South toward Carson City.</td></tr>
-<tr><td class="ti">2:15 PM</td><td class="ic">🏛️</td><td class="dc">Carson City — US-50 East briefly, then Hwy 341 North (truck route). 🚨 Do NOT use Geiger Grade from the north with trailers.</td></tr>
-<tr><td class="ti">2:45 PM</td><td class="ic">🤠</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Virginia+City%2C+NV+89440">📍 Virginia City</a> — C Street parking. Boardwalk, saloons, Comstock mining history, Piper's Opera House. ~1 hr.</td></tr>
-<tr class="mr"><td class="ti">4:00 PM</td><td class="ic">💻</td><td class="dc">🔴 Monday meeting (4:00–5:05 PM Pacific) — parked in Virginia City. Do from motorhome or a bench on the boardwalk.</td></tr>
-<tr><td class="ti">5:15 PM</td><td class="ic">🚐</td><td class="dc">Depart Virginia City. Hwy 341 south to US-50 West into the Sierra Nevada.</td></tr>
-<tr><td class="ti">6:30 PM</td><td class="ic">🌲</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Zephyr+Cove+RV+Park%2C+760+US+Hwy+50%2C+Zephyr+Cove%2C+NV+89448">📍 Arrive Zephyr Cove RV Park</a> — set up, dinner. 2-night stay. Check-in at the General Store, 11am–6pm.</td></tr>
-<tr class="nr"><td colspan="3">2-night stay. Check-in window is 11am–6pm at the General Store — 6:30pm arrival is tight, call ahead to confirm late check-in or arrive a bit earlier if the schedule allows. Pet-friendly ($20/night per pet). Spectacular Sierra pines right at the lake.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Mapleton%2C+UT/Virginia+City%2C+NV/Zephyr+Cove+RV+Park%2C+Zephyr+Cove%2C+NV">🗺️ Full Day Route</a></div>
-</div></div>
+<style>
+.hdr{background:linear-gradient(160deg,#1a7ca3 0%,#0a3550 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:10}
+.hdr-in{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.hdr svg{width:48px;height:48px;flex-shrink:0;border-radius:11px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hdr h1{font-size:18px;font-weight:700;line-height:1.25;color:#fff}
+.sub{font-size:12px;color:#a9d3e6;line-height:1.35}
+.leg{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:4px;font-size:11px;color:#c4e2ef}
+.ld{width:8px;height:8px;border-radius:50%}
+</style>
+<header class="hdr"><div class="hdr-in">
+<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb070"/><stop offset=".55" stop-color="#ff7f50"/><stop offset=".56" stop-color="#1a8fb8"/><stop offset="1" stop-color="#0b4a6b"/></linearGradient></defs><rect width="48" height="48" fill="url(#g)"/><circle cx="24" cy="26" r="9" fill="#ffe2a8"/><rect y="26.5" width="48" height="22" fill="#147fa8"/><path d="M6 32q4-3 8 0t8 0 8 0 8 0 8 0" stroke="#bfe9f7" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2 39q4-3 8 0t8 0 8 0 8 0 8 0 8 0" stroke="#8fd3ec" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 22h18l-3 4H18z" fill="#fff"/><rect x="19" y="18" width="10" height="4" rx="1" fill="#fff"/></svg>
+<div><h1>Caribbean Cruise</h1>
+<div class="sub">Port Canaveral · Nassau · Great Stirrup Cay · Grand Cayman · Cozumel</div>
+<div class="leg"><span class="li"><span class="ld" style="background:#4fa3c7"></span>Port</span><span class="li"><span class="ld" style="background:#5cbfa8"></span>Sea day</span><span class="li"><span class="ld" style="background:#7fcf8a"></span>Booked</span><span class="li"><span class="ld" style="background:#f2b765"></span>To book</span><span class="li"><span class="ld" style="background:#c8c8c8"></span>Option</span></div>
+</div></div></header>
 
-<div class="day" id="d1" data-date="2026-07-07">
-<div class="day-hdr" onclick="tog('d1')">
-<div class="dd L" id="dd1"><div class="dl">Day 2</div><div class="dn">Jul 7</div><div class="dw">Tue</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Full Day — Lake Tahoe, CA</div><div class="tags"><span class="tag tl">Leisure</span><span class="tag tm">⚠️ Meeting</span><span class="tag ts">Sightseeing</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">8:00 AM</td><td class="ic">☕</td><td class="dc">Breakfast at camp.</td></tr>
-<tr><td class="ti">8:45 AM</td><td class="ic">🚗</td><td class="dc">Depart camp — Emerald Bay is ~45 min from Zephyr Cove (longer than from the west shore, budget accordingly).</td></tr>
-<tr><td class="ti">9:30 AM</td><td class="ic">🏔️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Emerald+Bay+State+Park%2C+CA">📍 Emerald Bay State Park</a> — Vikingsholm overlook. Trailers stay at camp; tow vehicles only.</td></tr>
-<tr><td class="ti">11:00 AM</td><td class="ic">🥾</td><td class="dc">Optional: hike down to Vikingsholm Castle (1 mi each way, steep).</td></tr>
-<tr><td class="ti">12:30 PM</td><td class="ic">🍽️</td><td class="dc">Lakefront lunch in South Lake Tahoe on the way back.</td></tr>
-<tr><td class="ti">2:00 PM</td><td class="ic">🏖️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Nevada+Beach%2C+Zephyr+Cove%2C+NV">📍 Nevada Beach</a> — right near camp, on the east shore. Family swim on the lake, no long drive needed.</td></tr>
-<tr><td class="ti">3:30 PM</td><td class="ic">📡</td><td class="dc">Back at camp. Set up Starlink.</td></tr>
-<tr class="mr"><td class="ti">4:00 PM</td><td class="ic">💻</td><td class="dc">🔴 Tuesday meeting (4:00–5:45 PM Pacific) — at camp.</td></tr>
-<tr><td class="ti">6:00 PM</td><td class="ic">🍽️</td><td class="dc">Dinner at camp or nearby.</td></tr>
-<tr><td class="ti">7:30 PM</td><td class="ic">🌅</td><td class="dc">Evening walk through the pines.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/search/?api=1&query=Emerald+Bay+State+Park%2C+CA">🗺️ Emerald Bay</a><a class="mb s" href="https://www.google.com/maps/search/?api=1&query=Nevada+Beach%2C+Zephyr+Cove%2C+NV">🗺️ Nevada Beach</a></div>
-</div></div>
+<style>
+.wrap{padding:10px 10px 40px;max-width:640px;margin:0 auto}
+.day{margin-bottom:8px;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.12);background:var(--card)}
+.day-hdr{display:flex;align-items:stretch;cursor:pointer;width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit}
+.dd{background:var(--ocean);color:#fff;padding:10px 12px;min-width:78px;display:flex;flex-direction:column;justify-content:center;flex-shrink:0}
+.dd.S{background:var(--sea)}
+.dd.today{background:var(--coral);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.dl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.75;font-weight:600}
+.dn{font-size:18px;font-weight:700;line-height:1.1}
+.dw{font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.dt{flex:1;padding:9px 6px 9px 11px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border)}
+.dti{flex:1}
+.dtx{font-size:14px;font-weight:700;line-height:1.3}
+.hrs{font-size:12px;color:var(--muted);font-weight:600}
+.tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.tp{background:#ddeef7;color:#0f5a7a}.tsd{background:#d8efe9;color:#1f6a60}.tb{background:#dff3e2;color:#2c6b36}.tt{background:#fdf0dc;color:#8a5500}.to{background:#eee;color:#666}
+.cv{font-size:22px;color:var(--muted);padding:0 10px;align-self:center;transition:transform .2s}
+.day.open .cv{transform:rotate(180deg)}
+.db{display:none}
+.day.open .db{display:block}
+.tbl{width:100%;border-collapse:collapse}
+.tbl tr{border-bottom:1px solid var(--row)}
+.tbl tr:last-child{border-bottom:0}
+.ti{padding:9px 6px 9px 11px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;vertical-align:top;width:74px}
+.ic{padding:8px 2px;font-size:15px;vertical-align:top;width:26px}
+.dc{padding:9px 11px 9px 0;font-size:14px;color:var(--body);vertical-align:top;line-height:1.45}
+.dc b{color:var(--ink)}
+.dc a{color:var(--ocean);font-weight:600;text-decoration:none;border-bottom:1px dotted #7fb6cf}
+:root[data-theme=dark] .dc a{color:#7cc6e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc a{color:#7cc6e6}}
+.mr{background:var(--warn)}.mr .dc{color:var(--mtg);font-weight:600}.mr .ti{color:var(--coral)}
+.or .dc{font-style:italic;color:var(--muted)}
+.nr td{padding:6px 11px 10px 111px;font-size:13px;color:var(--muted);font-style:italic;line-height:1.45;border-top:1px dashed var(--border)}
+@media(max-width:420px){.nr td{padding-left:11px}}
+.mpr{padding:8px 11px 11px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px}
+.mb{display:inline-block;padding:9px 12px;background:var(--ocean);color:#fff;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;min-height:40px}
+.mb.s{background:#4a8aa8}
+</style>
+<main class="wrap" id="sched"></main>
 
-<!-- DAY 3 — SCENIC ROUTE ONLY, depart 9am, arrive ~6:30pm -->
-<div class="day" id="d2" data-date="2026-07-08">
-<div class="day-hdr" onclick="tog('d2')">
-<div class="dd" id="dd2"><div class="dl">Day 3</div><div class="dn">Jul 8</div><div class="dw">Wed</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Zephyr Cove → Gold Country → Mad River Rapids, Arcata, CA</div><div class="tags"><span class="tag td2">Drive</span><span class="tag ts">Sightseeing</span><span class="tag tc">Overnight</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">9:00 AM</td><td class="ic">🚐</td><td class="dc">Break camp, hook up. Depart South Lake Tahoe on US-50 West. No meeting today.</td></tr>
-<tr><td class="ti">9:45 AM</td><td class="ic">🏔️</td><td class="dc">US-50 West — climb into the Sierra, then descend through the foothills toward Placerville.</td></tr>
-<tr><td class="ti">10:30 AM</td><td class="ic">🔀</td><td class="dc">Placerville — pick up Hwy 49 North toward <a href="https://www.google.com/maps/search/?api=1&query=Nevada+City%2C+CA">📍 Nevada City</a> &amp; <a href="https://www.google.com/maps/search/?api=1&query=Grass+Valley%2C+CA">📍 Grass Valley</a>. Beautiful Gold Rush foothills. Optional 20-min stroll in Nevada City if the group is up for it.</td></tr>
-<tr><td class="ti">12:00 PM</td><td class="ic">🍔</td><td class="dc">Lunch in Grass Valley or continue to Chico (~1 hr north on Hwy 99).</td></tr>
-<tr><td class="ti">2:00 PM</td><td class="ic">🌲</td><td class="dc">Pick up CA-36 West at Red Bluff or Hwy 36 junction — long, scenic drive through the Trinity foothills toward the coast.</td></tr>
-<tr><td class="ti">4:30 PM</td><td class="ic">🌊</td><td class="dc">Hit US-101 North at Fortuna. Last stretch into Arcata.</td></tr>
-<tr><td class="ti">5:00 PM</td><td class="ic">🏕️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Mad+River+Rapids+RV+Park%2C+3501+Janes+Rd%2C+Arcata%2C+CA+95521">📍 Arrive Mad River Rapids RV Park, Arcata</a> — set up. Long day, simple dinner.</td></tr>
-<tr><td class="ti">6:30 PM</td><td class="ic">🍽️</td><td class="dc">Dinner in Arcata — excellent college-town food scene. Or cook at camp if everyone's tired.</td></tr>
-<tr class="nr"><td colspan="3">1-night stay. Check-in after 1pm. ~9.5 hrs convoy. CA-36 is winding — budget time generously west of Red Bluff.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Zephyr+Cove+RV+Park%2C+Zephyr+Cove%2C+NV/Truckee%2C+CA/Nevada+City%2C+CA/Chico%2C+CA/Mad+River+Rapids+RV+Park%2C+Arcata%2C+CA">🗺️ Scenic Route</a></div>
-</div></div>
+<style>
+.sec{max-width:640px;margin:0 auto;padding:0 10px 14px}
+.box{background:var(--card);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:14px 14px 10px}
+.box h2{font-size:16px;margin-bottom:8px}
+.ck{list-style:none}
+.ck li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--row);font-size:14px;color:var(--body)}
+.ck li:last-child{border-bottom:0}
+.ck .st{flex-shrink:0}
+.cost{width:100%;border-collapse:collapse;font-size:14px}
+.cost td{padding:7px 0;border-bottom:1px solid var(--row);color:var(--body);vertical-align:top}
+.cost td:last-child{text-align:right;white-space:nowrap;font-weight:600;color:var(--ink);padding-left:10px}
+.cost tr:last-child td{border-bottom:0}
+.fine{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+<section class="sec"><div class="box">
+<h2>Booking checklist</h2>
+<ul class="ck">
+<li><span class="st">⬜</span><span><b>Universal tickets</b> (Sat) — 2-park, park-to-park military tickets from Shades of Green; bring the VA award letter and a REAL ID.</span></li>
+<li><span class="st">⬜</span><span><b>Universal Express Pass</b> (Sat) — decide and buy directly from Universal online; price varies by day.</span></li>
+<li><span class="st">✅</span><span><b>Hertz rental, MCO</b> (Fri 5:00 PM to Sun 11:30 AM). Uber from MCO to the port on Sunday.</span></li>
+<li><span class="st">✅</span><span><b>Great Tides Waterpark</b> (Tue) — booked in myNCL, $79.99 per person.</span></li>
+<li><span class="st">✅</span><span><b>Dolphin Royal Connection</b> (Fri, 11:00 AM) — booked, $329.55 for 3. Check in by 10:30; bring towels.</span></li>
+<li><span class="st">✅</span><span><b>Beginner scuba dive at Chankanaab</b> (Fri, 1:30 PM) — booked, $147.33 for 3, charged Dec 15. Bring about $33 cash for marine park fees.</span></li>
+<li><span class="st">➖</span><span><b>Nassau</b> (Mon) — nothing to book: Cabbage Beach by water taxi, then Ardastra Gardens and the Queen\'s Staircase.</span></li>
+<li><span class="st">✅</span><span><b>Stingray Sandbar, Snorkeling &amp; Starfish Point</b> (Thu, 9:00 AM) — booked, $181.44 for 3. Taxis need no booking.</span></li>
+</ul>
+</div></section>
 
-<!-- DAY 4 — depart 8:30am, Trees of Mystery ~1hr10min drive, Natural Bridges question addressed in note -->
-<div class="day" id="d3" data-date="2026-07-09">
-<div class="day-hdr" onclick="tog('d3')">
-<div class="dd" id="dd3"><div class="dl">Day 4</div><div class="dn">Jul 9</div><div class="dw">Thu</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Arcata → Trees of Mystery → Redwood Meadows, Hiouchi, CA</div><div class="tags"><span class="tag td2">Drive</span><span class="tag tm">⚠️ Meeting</span><span class="tag ts">Sightseeing</span><span class="tag tc">Overnight</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">8:30 AM</td><td class="ic">🚐</td><td class="dc">Depart Arcata north on US-101. ~50 miles to Trees of Mystery, ~1hr 10min convoy.</td></tr>
-<tr><td class="ti">9:40 AM</td><td class="ic">🌲</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Trees+of+Mystery%2C+15500+US-101%2C+Klamath%2C+CA+95548">📍 Trees of Mystery, Klamath</a> — large lot, trailers fine. Gondola over the redwood canopy, SkyTrail bridges, Paul Bunyan, Native American museum. ~1.5 hrs.</td></tr>
-<tr><td class="ti">11:15 AM</td><td class="ic">🚐</td><td class="dc">Continue north ~20 miles on US-101 to Hiouchi. ~30 min.</td></tr>
-<tr><td class="ti">11:45 AM</td><td class="ic">🏕️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Redwood+Meadows+RV+Resort%2C+2000+US-199%2C+Crescent+City%2C+CA+95531">📍 Arrive Redwood Meadows, Hiouchi</a> — set up. Directly across from Jedediah Smith State Park.</td></tr>
-<tr><td class="ti">12:30 PM</td><td class="ic">🌳</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Stout+Grove%2C+Jedediah+Smith+Redwoods+State+Park%2C+CA">📍 Stout Grove or Grove of Titans</a> — unhook trailers at camp. Tow vehicles only on Howland Hill Rd. 🚨 One-lane dirt road — NO trailers. Stout Grove is an easy 1-mi loop; Grove of Titans requires a free timed permit from recreation.gov — book in advance.</td></tr>
-<tr><td class="ti">2:30 PM</td><td class="ic">🌊</td><td class="dc">Back from the grove. Lunch at camp or Hiouchi.</td></tr>
-<tr><td class="ti">3:15 PM</td><td class="ic">📡</td><td class="dc">Back at camp. Starlink up.</td></tr>
-<tr class="mr"><td class="ti">4:00 PM</td><td class="ic">💻</td><td class="dc">🔴 Thursday meeting (4:00–5:05 PM Pacific) — at camp.</td></tr>
-<tr><td class="ti">5:15 PM</td><td class="ic">🔥</td><td class="dc">Dinner, campfire, evening surrounded by the world's tallest trees.</td></tr>
-<tr class="nr"><td colspan="3">1-night stay. Check-in after 1pm. Note: Natural Bridges (Boardman Corridor) is on tomorrow's route heading north through Oregon — it's called out there explicitly.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Mad+River+Rapids+RV+Park%2C+Arcata%2C+CA/Trees+of+Mystery%2C+Klamath%2C+CA/Redwood+Meadows+RV+Resort%2C+Hiouchi%2C+CA">🗺️ Full Day Route</a><a class="mb s" href="https://www.google.com/maps/search/?api=1&query=Stout+Grove%2C+Jedediah+Smith+Redwoods+State+Park%2C+CA">🗺️ Stout Grove</a></div>
-</div></div>
 
-<!-- DAY 5 — Natural Bridges called out explicitly in Boardman stop -->
-<div class="day" id="d4" data-date="2026-07-10">
-<div class="day-hdr" onclick="tog('d4')">
-<div class="dd" id="dd4"><div class="dl">Day 5</div><div class="dn">Jul 10</div><div class="dw">Fri</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Hiouchi → Oregon Coast → Netarts Bay, Tillamook, OR</div><div class="tags"><span class="tag td2">Drive</span><span class="tag ts">Sightseeing</span><span class="tag tc">Overnight</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">9:00 AM</td><td class="ic">🚐</td><td class="dc">Depart Hiouchi north on US-199 to US-101. Cross into Oregon near Brookings. The Samuel H. Boardman Scenic Corridor begins just north of Brookings — stops listed below in the order you'll encounter them heading north. All pullouts handle trailers. Budget ~30 min per stop.</td></tr>
-<tr><td class="ti"></td><td class="ic">🌊</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Lone+Ranch+Beach%2C+Brookings%2C+OR">📍 Lone Ranch Beach</a> — first beach access heading north out of Brookings. Sandy beach with tidepools and offshore rocks. Easy, flat walk from the parking area. Good warm-up stop.</td></tr>
-<tr><td class="ti"></td><td class="ic">🌿</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Whaleshead+Beach%2C+Samuel+Boardman+State+Park%2C+OR">📍 Whaleshead Beach</a> — large beach named for the offshore rock formation that resembles a whale spouting. Short flat path from the parking area. Pit toilets on site — good rest stop. One of the longer and more open beaches in the corridor.</td></tr>
-<tr><td class="ti"></td><td class="ic">🌉</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Thomas+Creek+Bridge+Oregon+Coast">📍 Thomas Creek Bridge</a> — pull over at the North Island Viewpoint just north of the bridge. This is Oregon's tallest bridge at 345 feet above the creek gorge — dramatic view looking down. Quick stop, ~5 min.</td></tr>
-<tr><td class="ti"></td><td class="ic">🪨</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Natural+Bridges+Cove%2C+Brookings%2C+OR">📍 Natural Bridges</a> — the most iconic stop on the entire corridor. Short paved path (~0.25 mi) to a clifftop overlook above twin sea arches carved through the headland. The ocean churns through them dramatically. One of the best viewpoints on the entire Oregon coast. Don't miss this one.</td></tr>
-<tr><td class="ti"></td><td class="ic">🏖️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Secret+Beach+Oregon+Coast+Boardman">📍 Secret Beach (Tunnel Beach)</a> — small gravel pullout (watch for mile marker 345, 1/3 mi south). Short trail through mossy coastal forest leads to a hidden beach ringed by sea stacks, with a small waterfall flowing onto the sand. Trail is easy to moderate — the final approach is a rocky scramble, but it's short. Skip if the group isn't up for it.</td></tr>
-<tr><td class="ti"></td><td class="ic">⛰️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Arch+Rock+Viewpoint+Boardman+Oregon">📍 Arch Rock Viewpoint</a> — well-signed pullout at the north end of the corridor. Short paved walk to an overlook of a dramatic offshore sea arch and cluster of sea stacks. A fitting finale to the Boardman Corridor heading north.</td></tr>
-<tr><td class="ti"></td><td class="ic">🚐</td><td class="dc">Continue north on US-101 through Gold Beach toward Bandon.</td></tr>
-<tr><td class="ti">~Midday</td><td class="ic">⛽</td><td class="dc">Bandon — fuel and stretch.</td></tr>
-<tr><td class="ti"></td><td class="ic">🍔</td><td class="dc">Lunch near Coos Bay or Florence.</td></tr>
-<tr><td class="ti"></td><td class="ic">🚐</td><td class="dc">Continue north on US-101 through the Siuslaw coast toward Tillamook.</td></tr>
-<tr><td class="ti">~4:00 PM</td><td class="ic">🏕️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Netarts+Bay+Garden+RV+Resorts%2C+2260+Bilyeu+Ave+W%2C+Tillamook%2C+OR+97141">📍 Arrive Netarts Bay Garden RV Resort</a> — set up. Bay views, crabbing, morning pastries.</td></tr>
-<tr><td class="ti"></td><td class="ic">🦀</td><td class="dc">Explore the bay. Try crabbing if the park has rings to loan.</td></tr>
-<tr><td class="ti">~6:30 PM</td><td class="ic">🍽️</td><td class="dc">Drive ~7 miles east into Tillamook for dinner.</td></tr>
-<tr class="nr"><td colspan="3">1-night stay. Check-in after 2pm. No meeting today. Long coast day — ~280 miles total. The Boardman stops alone could easily fill 2–3 hrs if the group lingers, so depart Hiouchi promptly at 9am.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Redwood+Meadows+RV+Resort%2C+Hiouchi%2C+CA/Lone+Ranch+Beach%2C+Brookings%2C+OR/Whaleshead+Beach%2C+OR/Natural+Bridges+Cove%2C+OR/Arch+Rock+Viewpoint%2C+OR/Netarts+Bay+Garden+RV+Resorts%2C+Tillamook%2C+OR">🗺️ Full Day Route</a><a class="mb s" href="https://www.google.com/maps/search/?api=1&query=Samuel+H+Boardman+State+Scenic+Corridor+Oregon">🗺️ Boardman Corridor</a></div>
-</div></div>
 
-<!-- DAY 6 — Cannon Beach extended to 2hrs, Long Beach arrival 5:30pm -->
-<div class="day" id="d5" data-date="2026-07-11">
-<div class="day-hdr" onclick="tog('d5')">
-<div class="dd" id="dd5"><div class="dl">Day 6</div><div class="dn">Jul 11</div><div class="dw">Sat</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Tillamook Creamery → Cannon Beach → Sunrise Pacific Holiday, Long Beach, WA</div><div class="tags"><span class="tag td2">Drive</span><span class="tag ts">Sightseeing</span><span class="tag tc">Overnight</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">9:30 AM</td><td class="ic">🚐</td><td class="dc">Break camp, hook up trailers. Drive 7 miles east into Tillamook — arrives right at opening time.</td></tr>
-<tr><td class="ti">10:00 AM</td><td class="ic">🧀</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Tillamook+Creamery%2C+4165+N+Hwy+101%2C+Tillamook%2C+OR+97141">📍 Tillamook Creamery</a> — opens 10am. East-side lot handles big rigs with trailers. Factory tour, cheese, ice cream. ~1–1.5 hrs.</td></tr>
-<tr><td class="ti">11:30 AM</td><td class="ic">🚐</td><td class="dc">Depart Tillamook north on US-101.</td></tr>
-<tr><td class="ti">1:00 PM</td><td class="ic">🗿</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Tolovana+Wayside%2C+Cannon+Beach%2C+OR+97110">📍 Cannon Beach — Tolovana Wayside</a> (~75 mi north). Best large-rig parking for 3 rigs — easy Hwy 101 access, trailers fine. Walk north along beach to Haystack Rock (~10 min). <strong>Plan ~2 hrs here</strong> — plenty of time to explore the village, tide pools, and get a proper lunch.</td></tr>
-<tr><td class="ti">3:15 PM</td><td class="ic">🚐</td><td class="dc">Depart Cannon Beach north on US-101 through Seaside, Astoria.</td></tr>
-<tr class="or"><td class="ti">4:00 PM</td><td class="ic">🗼</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Astoria+Column%2C+1+Coxcomb+Dr%2C+Astoria%2C+OR+97103">📍 Astoria Column</a> — optional 20-min panoramic stop.</td></tr>
-<tr><td class="ti">4:20 PM</td><td class="ic">🌉</td><td class="dc">Cross the Astoria-Megler Bridge into Washington.</td></tr>
-<tr><td class="ti">5:30 PM</td><td class="ic">🏕️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Sunrise+Pacific+Holiday%2C+12109+Pacific+Way%2C+Long+Beach%2C+WA+98631">📍 Arrive Sunrise Pacific Holiday, Long Beach</a> — 3-night stay.</td></tr>
-<tr class="nr"><td colspan="3">3-night stay. Check-in after 1pm. 🚨 Dump tanks here before Jul 14 — Hard Rain Café has no sewer.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Netarts+Bay+Garden+RV+Resorts%2C+Tillamook%2C+OR/Tillamook+Creamery%2C+Tillamook%2C+OR/Tolovana+Wayside%2C+Cannon+Beach%2C+OR/Sunrise+Pacific+Holiday%2C+Long+Beach%2C+WA">🗺️ Full Day Route</a></div>
-</div></div>
-
-<div class="day" id="d6" data-date="2026-07-12">
-<div class="day-hdr" onclick="tog('d6')">
-<div class="dd L" id="dd6"><div class="dl">Day 7</div><div class="dn">Jul 12</div><div class="dw">Sun</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Full Day — Long Beach, WA</div><div class="tags"><span class="tag tl">Leisure</span><span class="tag ts">Sightseeing</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">8:30 AM</td><td class="ic">☕</td><td class="dc">Breakfast.</td></tr>
-<tr><td class="ti">9:30 AM</td><td class="ic">🏰</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Cape+Disappointment+State+Park%2C+244+Robert+Gray+Dr%2C+Ilwaco%2C+WA+98624">📍 Cape Disappointment State Park</a> — Lewis &amp; Clark Center, North Head Lighthouse, Dead Man's Cove. ~25 min south. Tow vehicles from camp. 2–3 hrs.</td></tr>
-<tr><td class="ti">12:30 PM</td><td class="ic">🍔</td><td class="dc">Back to Long Beach for lunch.</td></tr>
-<tr><td class="ti">2:00 PM</td><td class="ic">🚗</td><td class="dc">World's Longest Beach drive — vehicles permitted on the sand.</td></tr>
-<tr><td class="ti">3:30 PM</td><td class="ic">🪁</td><td class="dc">Kite flying on the main strip.</td></tr>
-<tr><td class="ti">5:30 PM</td><td class="ic">🍽️</td><td class="dc">Dinner in town.</td></tr>
-<tr><td class="ti">7:30 PM</td><td class="ic">🔥</td><td class="dc">Bonfire or evening stroll on the beach.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/search/?api=1&query=Cape+Disappointment+State+Park%2C+244+Robert+Gray+Dr%2C+Ilwaco%2C+WA+98624">🗺️ Cape Disappointment</a><a class="mb s" href="https://www.google.com/maps/search/?api=1&query=Long+Beach%2C+WA+98631">🗺️ Long Beach WA</a></div>
-</div></div>
-
-<div class="day" id="d7" data-date="2026-07-13">
-<div class="day-hdr" onclick="tog('d7')">
-<div class="dd L" id="dd7"><div class="dl">Day 8</div><div class="dn">Jul 13</div><div class="dw">Mon</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Second Full Day — Long Beach, WA</div><div class="tags"><span class="tag tl">Leisure</span><span class="tag tm">⚠️ Meeting</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">9:00 AM</td><td class="ic">☕</td><td class="dc">Relaxed morning.</td></tr>
-<tr><td class="ti">10:00 AM</td><td class="ic">🐦</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Leadbetter+Point+State+Park%2C+Oysterville%2C+WA+98641">📍 Leadbetter Point State Park</a> — wildlife refuge, dunes, shorebirds. ~30 min north. Tow vehicles.</td></tr>
-<tr><td class="ti">12:00 PM</td><td class="ic">🍽️</td><td class="dc">Lunch at camp or Ilwaco.</td></tr>
-<tr><td class="ti">1:30 PM</td><td class="ic">🦪</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Bay+Center%2C+WA+98527">📍 Willapa Bay</a> — Bay Center oysters if the group is game.</td></tr>
-<tr><td class="ti">3:30 PM</td><td class="ic">📦</td><td class="dc">Back at camp. Starlink up. Begin packing. <strong>Dump tanks today!</strong></td></tr>
-<tr class="mr"><td class="ti">4:00 PM</td><td class="ic">💻</td><td class="dc">🔴 Monday meeting (4:00–5:05 PM Pacific) — at camp.</td></tr>
-<tr><td class="ti">5:15 PM</td><td class="ic">🍽️</td><td class="dc">Final Long Beach dinner.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/search/?api=1&query=Leadbetter+Point+State+Park%2C+Oysterville%2C+WA+98641">🗺️ Leadbetter Point</a><a class="mb s" href="https://www.google.com/maps/search/?api=1&query=Bay+Center%2C+WA+98527">🗺️ Bay Center / Willapa Bay</a></div>
-</div></div>
-
-<!-- DAY 9 — Kalaloch 30min, Ruby Beach 45min-1hr -->
-<div class="day" id="d8" data-date="2026-07-14">
-<div class="day-hdr" onclick="tog('d8')">
-<div class="dd" id="dd8"><div class="dl">Day 9</div><div class="dn">Jul 14</div><div class="dw">Tue</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Long Beach → Kalaloch / Tree of Life → Ruby Beach → Hard Rain Café, Hoh</div><div class="tags"><span class="tag td2">Drive</span><span class="tag tm">⚠️ Meeting</span><span class="tag ts">Sightseeing</span><span class="tag tc">Overnight</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">9:00 AM</td><td class="ic">🚐</td><td class="dc">Depart Long Beach north on US-101. ~90 miles to Kalaloch, ~1.75 hrs convoy.</td></tr>
-<tr><td class="ti">10:45 AM</td><td class="ic">🌳</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Kalaloch+Campground%2C+Olympic+National+Park%2C+WA+98331">📍 Kalaloch — Tree of Life</a> — park in day-use area (free, no park pass needed). Short trail down to the beach, walk a couple minutes north. A Sitka spruce somehow suspended over an eroded cave — defying gravity since forever. ⚠️ Admire from a distance, don't climb. Quick stop ~30 min.</td></tr>
-<tr><td class="ti">11:20 AM</td><td class="ic">🌊</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Ruby+Beach%2C+Olympic+National+Park%2C+WA+98331">📍 Ruby Beach</a> (~12 min north). Large pullout lot — trailers fine. Dramatic sea stacks, massive ancient driftwood logs, wild Washington coast. Plan <strong>45 min–1 hr</strong> here.</td></tr>
-<tr><td class="ti">12:30 PM</td><td class="ic">🍔</td><td class="dc">Picnic at Ruby Beach or continue to Forks for lunch.</td></tr>
-<tr><td class="ti">1:15 PM</td><td class="ic">⛽</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Forks%2C+WA+98331">📍 Forks</a> — fuel up, lunch if not done at Ruby Beach. Last real services before Hard Rain Café.</td></tr>
-<tr><td class="ti">2:00 PM</td><td class="ic">🌿</td><td class="dc">Turn south on Upper Hoh Rd (~19 miles to Hard Rain).</td></tr>
-<tr><td class="ti">2:30 PM</td><td class="ic">🏕️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Hard+Rain+Cafe%2C+5763+Upper+Hoh+Rd%2C+Forks%2C+WA+98331">📍 Arrive Hard Rain Café RV Park</a> — set up. Check-in after 1pm.</td></tr>
-<tr><td class="ti">3:00 PM</td><td class="ic">🌲</td><td class="dc">Short walk on the Hoh River Trail from camp — taste the rainforest air.</td></tr>
-<tr><td class="ti">3:30 PM</td><td class="ic">📡</td><td class="dc">Back at camp. Starlink up.</td></tr>
-<tr class="mr"><td class="ti">4:00 PM</td><td class="ic">💻</td><td class="dc">🔴 Tuesday meeting (4:00–5:45 PM Pacific) — at camp.</td></tr>
-<tr><td class="ti">6:00 PM</td><td class="ic">🍔</td><td class="dc">Dinner at the Hard Rain Café — the Bigfoot Burger is legendary.</td></tr>
-<tr class="nr"><td colspan="3">2-night stay. Water &amp; 30-amp electric only — NO sewer. Tanks should be dumped from Long Beach.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Sunrise+Pacific+Holiday%2C+Long+Beach%2C+WA/Kalaloch+Campground%2C+Olympic+National+Park%2C+WA/Ruby+Beach%2C+Olympic+National+Park%2C+WA/Hard+Rain+Cafe%2C+Forks%2C+WA">🗺️ Full Day Route</a></div>
-</div></div>
-
-<div class="day" id="d9" data-date="2026-07-15">
-<div class="day-hdr" onclick="tog('d9')">
-<div class="dd L" id="dd9"><div class="dl">Day 10</div><div class="dn">Jul 15</div><div class="dw">Wed</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Full Day — Hoh Rain Forest, Olympic National Park</div><div class="tags"><span class="tag tl">Leisure</span><span class="tag ts">Sightseeing</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">7:30 AM</td><td class="ic">☕</td><td class="dc">Early breakfast at camp. Hard Rain Café opens at 10am — eat at camp before departing.</td></tr>
-<tr><td class="ti">8:00 AM</td><td class="ic">🚐</td><td class="dc">Depart camp. ~25 min drive to the visitor center.</td></tr>
-<tr><td class="ti">8:25 AM</td><td class="ic">🌿</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Hoh+Rainforest+Visitor+Center%2C+18113+Upper+Hoh+Rd%2C+Forks%2C+WA+98331">📍 Hoh Rainforest Visitor Center</a> — arrive before 9am to beat the parking crunch.</td></tr>
-<tr><td class="ti">8:30 AM</td><td class="ic">🌳</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Hall+of+Mosses+Trail%2C+Hoh+Rain+Forest%2C+Olympic+National+Park%2C+WA">📍 Hall of Mosses Trail</a> — 0.8-mile loop. The iconic moss-draped maple cathedral. ~45 min.</td></tr>
-<tr><td class="ti">9:30 AM</td><td class="ic">🥾</td><td class="dc">Hoh River Trail — first 2–3 miles flat and extraordinary. Ancient Sitka spruce, near-total silence. Turn around by noon if doing 3 miles each way.</td></tr>
-<tr><td class="ti">12:00 PM</td><td class="ic">🧺</td><td class="dc">Picnic lunch at visitor center or by the Hoh River.</td></tr>
-<tr><td class="ti">1:30 PM</td><td class="ic">🌊</td><td class="dc">Explore further or sit by the river — both are correct.</td></tr>
-<tr><td class="ti">3:00 PM</td><td class="ic">🚐</td><td class="dc">Depart Hoh, back to Hard Rain Café (~25 min).</td></tr>
-<tr><td class="ti">3:30 PM</td><td class="ic">🏕️</td><td class="dc">Arrive camp. No meetings today — full evening free.</td></tr>
-<tr><td class="ti">6:00 PM</td><td class="ic">🍽️</td><td class="dc">Cook at camp or café.</td></tr>
-<tr class="nr"><td colspan="3">No meeting today. Full day available.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/search/?api=1&query=Hoh+Rainforest+Visitor+Center%2C+18113+Upper+Hoh+Rd%2C+Forks%2C+WA+98331">🗺️ Hoh Visitor Center</a><a class="mb s" href="https://www.google.com/maps/search/?api=1&query=Hall+of+Mosses+Trail%2C+Hoh+Rain+Forest%2C+Olympic+National+Park%2C+WA">🗺️ Hall of Mosses</a></div>
-</div></div>
-
-<div class="day" id="d10" data-date="2026-07-16">
-<div class="day-hdr" onclick="tog('d10')">
-<div class="dd" id="dd10"><div class="dl">Day 11</div><div class="dn">Jul 16</div><div class="dw">Thu</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Hard Rain Café → Ainsworth State Park, Columbia River Gorge, OR</div><div class="tags"><span class="tag td2">Drive</span><span class="tag tm">⚠️ Meeting</span><span class="tag tc">Overnight</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">9:00 AM</td><td class="ic">🚐</td><td class="dc">Depart Hard Rain Café. North on Upper Hoh Rd (~45 min) to US-101. South through Aberdeen/Hoquiam.</td></tr>
-<tr><td class="ti">10:15 AM</td><td class="ic">🚐</td><td class="dc">Aberdeen/Hoquiam — continue south on US-101/US-12.</td></tr>
-<tr><td class="ti">11:15 AM</td><td class="ic">⛽</td><td class="dc">Olympia — fuel if needed.</td></tr>
-<tr><td class="ti">11:45 AM</td><td class="ic">🚐</td><td class="dc">I-5 South through Longview/Kelso.</td></tr>
-<tr><td class="ti">1:00 PM</td><td class="ic">🌊</td><td class="dc">Cross into Oregon. Pick up I-84 East along the Columbia River.</td></tr>
-<tr><td class="ti">2:00 PM</td><td class="ic">🏕️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Ainsworth+State+Park%2C+Cascade+Locks%2C+OR+97014">📍 Arrive Ainsworth State Park</a> — <strong>unhook trailers FIRST.</strong> Check-in is 4pm; call ahead for early entry. Relax and enjoy the Gorge scenery this evening.</td></tr>
-<tr><td class="ti">3:30 PM</td><td class="ic">📡</td><td class="dc">Set up Starlink. Plenty of time before the meeting with no evening rush.</td></tr>
-<tr class="mr"><td class="ti">4:00 PM</td><td class="ic">💻</td><td class="dc">🔴 Thursday meeting (4:00–5:05 PM Pacific) — at camp. Relaxed — no falls run today.</td></tr>
-<tr><td class="ti">5:15 PM</td><td class="ic">🍽️</td><td class="dc">Dinner at camp. Enjoy the evening on the Columbia.</td></tr>
-<tr class="nr"><td colspan="3">1-night stay. Check-in 4pm. Earplugs recommended (train noise). Multnomah Falls is first thing tomorrow morning before departing for Boise.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Hard+Rain+Cafe%2C+Forks%2C+WA/Ainsworth+State+Park%2C+Cascade+Locks%2C+OR">🗺️ Full Day Route</a></div>
-</div></div>
-
-<div class="day" id="d11" data-date="2026-07-17">
-<div class="day-hdr" onclick="tog('d11')">
-<div class="dd" id="dd11"><div class="dl">Day 12</div><div class="dn">Jul 17</div><div class="dw">Fri</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Multnomah Falls → Vista House → Ainsworth → Hood River → Boise, ID</div><div class="tags"><span class="tag td2">Drive</span><span class="tag ts">Sightseeing</span><span class="tag tc">Overnight</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">8:00 AM</td><td class="ic">☕</td><td class="dc">Early breakfast at camp. Trailers stay hitched at Ainsworth — tow vehicles only for the falls.</td></tr>
-<tr><td class="ti">9:00 AM</td><td class="ic">💧</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Multnomah+Falls%2C+Oregon+97014">📍 Multnomah Falls</a> (2 mi west of camp, tow vehicles only). Crowds are much lighter at 9am than midday. Bridge overlook trail (easy, 0.4 mi) or hike to the top (2.4 mi, 600 ft). 🚨 No trailers — always unhook first. ~1 hr.</td></tr>
-<tr><td class="ti">10:00 AM</td><td class="ic">🏛️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Vista+House%2C+40700+Historic+Columbia+River+Hwy%2C+Corbett%2C+OR+97019">📍 Vista House / Crown Point</a> — tow vehicles on Historic Hwy 30. Panoramic 733-ft Gorge overlook. 🚨 No trailers on Historic Hwy 30. ⚠️ Vista House interior closed Wed/Thu — open today (Fri). ~30 min.</td></tr>
-<tr class="or"><td class="ti">10:30 AM</td><td class="ic">💧</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Latourell+Falls%2C+OR">📍 Latourell Falls</a> — optional, just minutes off Historic Hwy 30 on the way back.</td></tr>
-<tr><td class="ti">11:00 AM</td><td class="ic">🚐</td><td class="dc">Back at Ainsworth. Hook up trailers. Check out and depart east on I-84.</td></tr>
-<tr class="or"><td class="ti">11:30 AM</td><td class="ic">☕</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Hood+River%2C+OR+97031">📍 Hood River</a> — optional 20-min coffee/fuel stop.</td></tr>
-<tr><td class="ti">12:00 PM</td><td class="ic">⛽</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=The+Dalles%2C+OR">📍 The Dalles</a> — fuel (~20 miles east of Hood River).</td></tr>
-<tr><td class="ti">2:00 PM</td><td class="ic">🍔</td><td class="dc">Pendleton, OR — lunch (~120 miles east, ~2 hrs convoy).</td></tr>
-<tr><td class="ti">5:00 PM</td><td class="ic">🏕️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Hi+Valley+RV+Park%2C+10555+N+Horseshoe+Bend+Rd%2C+Garden+City%2C+ID+83714">📍 Arrive Hi Valley RV Park, Boise</a> (~210 miles from Pendleton, ~3 hrs). No meeting today.</td></tr>
-<tr><td class="ti">7:00 PM</td><td class="ic">🍽️</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Basque+Block%2C+Boise%2C+ID+83702">📍 Basque Block, downtown Boise</a> — unique cultural district, excellent restaurants.</td></tr>
-<tr class="nr"><td colspan="3">1-night stay. No meetings. Note: later departure due to morning falls stop means a ~5pm Boise arrival — still plenty of time for dinner.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Ainsworth+State+Park%2C+Cascade+Locks%2C+OR/Multnomah+Falls%2C+OR/Vista+House%2C+Corbett%2C+OR/Hood+River%2C+OR/The+Dalles%2C+OR/Pendleton%2C+OR/Boise%2C+ID">🗺️ Full Day Route</a></div>
-</div></div>
-
-<div class="day" id="d12" data-date="2026-07-18">
-<div class="day-hdr" onclick="tog('d12')">
-<div class="dd" id="dd12"><div class="dl">Day 13</div><div class="dn">Jul 18</div><div class="dw">Sat</div></div>
-<div class="dt"><div class="dti"><div class="dtx">Boise, ID → Shoshone Falls → Home, Mapleton, UT</div><div class="tags"><span class="tag td2">Drive</span><span class="tag ts">Sightseeing</span></div></div><div class="cv">▾</div></div>
-</div>
-<div class="db">
-<table class="tbl">
-<tr><td class="ti">9:00 AM</td><td class="ic">🚐</td><td class="dc">Depart Boise. I-84 East to I-15 South.</td></tr>
-<tr><td class="ti">10:30 AM</td><td class="ic">💧</td><td class="dc"><a href="https://www.google.com/maps/search/?api=1&query=Shoshone+Falls+Park%2C+4155+Shoshone+Falls+Grade+Rd%2C+Twin+Falls%2C+ID+83301">📍 Shoshone Falls, Twin Falls</a> — 5 min off I-84. Trailers fine in main lot. Taller than Niagara. ~30 min.</td></tr>
-<tr><td class="ti">12:30 PM</td><td class="ic">🍔</td><td class="dc">Pocatello — lunch.</td></tr>
-<tr><td class="ti">2:30 PM</td><td class="ic">🏠</td><td class="dc">🏠 <strong>Home in Mapleton!</strong> Trip complete.</td></tr>
-</table>
-<div class="mpr"><a class="mb" href="https://www.google.com/maps/dir/Hi+Valley+RV+Park%2C+Garden+City%2C+ID/Shoshone+Falls+Park%2C+Twin+Falls%2C+ID/Mapleton%2C+UT">🗺️ Full Day Route Home</a></div>
-</div></div>
-
-</div>
 <script>
-const tripDays=[
-  {id:'d0',date:'2026-07-06'},{id:'d1',date:'2026-07-07'},{id:'d2',date:'2026-07-08'},
-  {id:'d3',date:'2026-07-09'},{id:'d4',date:'2026-07-10'},{id:'d5',date:'2026-07-11'},
-  {id:'d6',date:'2026-07-12'},{id:'d7',date:'2026-07-13'},{id:'d8',date:'2026-07-14'},
-  {id:'d9',date:'2026-07-15'},{id:'d10',date:'2026-07-16'},{id:'d11',date:'2026-07-17'},
-  {id:'d12',date:'2026-07-18'}
+{
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const days=[
+{date:'2026-12-11',n:'Pre-trip',d:'Dec 11',w:'Fri',sea:1,port:'Orlando — fly into MCO',hrs:'Hertz pickup 5:00 PM',tags:[['tb','Booked']],rows:[
+['5:00 PM','🚗','<b>Hertz pickup at MCO</b> — compact SUV (Chevrolet Trax or similar). Pre-register online for faster pickup. Decline the all-inclusive toll plan; use toll roads tonight.'],
+['5:45 PM','🎟️','<a href="'+M('Shades of Green 1950 W Magnolia Palm Dr Lake Buena Vista FL 32830')+'">Shades of Green</a> for Universal tickets if they aren\'t emailed — ticket desk closes at 6:00 PM. Bring the VA award letter and a REAL ID.','o'],
+['Evening','🏠','<b>Drive to the <a href="'+M('9711 Waterway Passage Dr, Winter Garden, FL 34787')+'">Friends\' House</a></b> — 9711 Waterway Passage Dr, Winter Garden, FL 34787. No tolls needed from Shades of Green.']],
+maps:[['🗺️ Friends\' House',M('9711 Waterway Passage Dr, Winter Garden, FL 34787')],['Shades of Green',M('Shades of Green 1950 W Magnolia Palm Dr Lake Buena Vista FL 32830'),1]]},
+
+{date:'2026-12-12',n:'Pre-trip',d:'Dec 12',w:'Sat',sea:1,port:'Universal Orlando',hrs:'Park day',tags:[['tt','To book']],rows:[
+['Before','🎟️','<b>2-park, park-to-park military tickets</b> (Universal Studios + Islands of Adventure) from Shades of Green. Bring the VA disability award letter (Shades of Green confirmed by phone it works) and a REAL ID or passport. Ask whether they can email the tickets; otherwise buy in person Fri before 6:00 PM or Sat from 8:00 AM.'],
+['⚡','⏰','<b>Reminder: decide on Express Passes.</b> Sold only by Universal (online or at the park); price varies by day. Buy online ahead for a December Saturday.','w'],
+['Morning','🚗','Drive from the Friends\' House to Universal — set your map app to avoid tolls.'],
+['All day','🎢','Universal Studios and Islands of Adventure. Park-to-park lets you ride the Hogwarts Express between the two Harry Potter areas.'],
+['Evening','🏠','Back to the Friends\' House.']],
+maps:[['🗺️ Universal Orlando',M('Universal Orlando Resort')],['Friends\' House',M('9711 Waterway Passage Dr, Winter Garden, FL 34787'),1]]},
+
+{date:'2026-12-13',n:'Day 1',d:'Dec 13',w:'Sun',port:'Port Canaveral, FL — embark',hrs:'Sails 4:00 PM',tags:[['tp','Port'],['tb','Car booked']],rows:[
+['~10:30 AM','🏠','Leave the Friends\' House for MCO — take the toll roads.'],
+['11:30 AM','🚗','Return the Hertz car at MCO. Fill the tank first, and keep passports and boarding documents in a carry-on.'],
+['~11:45 AM','🚕','Uber to Port Canaveral, about 45–60 minutes on the 528 Beachline. Choose UberXL if the bags won\'t fit a regular car.'],
+['1:30 PM','🧳','<b>Terminal arrival time.</b> Have passports and boarding passes handy.'],
+['Afternoon','🍽️','Settle in, explore the ship, and make any onboard reservations for the week.'],
+['~3:00 PM','⚓','<b>All aboard</b> — confirm the exact time in the app.'],
+['4:00 PM','🚢','Sail away.']],
+maps:[['🗺️ Port Canaveral',M('Port Canaveral Cruise Terminal')]]},
+
+{date:'2026-12-14',n:'Day 2',d:'Dec 14',w:'Mon',port:'Nassau, Bahamas',hrs:'8:00 AM–6:00 PM · aboard by 5:00 PM',tags:[['tp','Port'],['to','No booking']],rows:[
+['8:00 AM','⚓','Ship arrives. Downtown is walkable from the pier.'],
+['8:30 AM','⛴️','Water taxi to Paradise Island from the kiosk on the cruise pier — about $7 per person each way, first come, first served.'],
+['9:00 AM','🏖️','<b><a href="'+M('Cabbage Beach Paradise Island Bahamas')+'">Cabbage Beach</a></b> — free public beach, one of the best in the Bahamas. About a 20-minute walk from the water taxi dock (or a short cab). Public access near the RIU or Sunrise Beach Club. Watch the surf flags; bring towels.'],
+['12:00 PM','⛴️','Water taxi back to downtown Nassau.'],
+['12:30 PM','🥪','Lunch downtown on Bay Street.'],
+['1:45 PM','🦩','Taxi to <a href="'+M('Ardastra Gardens Nassau')+'">Ardastra Gardens</a> (about 10 minutes) for the marching flamingos. Check current hours; last admission has been 3:00 PM.'],
+['3:30 PM','🏰','<a href="'+M('Queens Staircase Nassau')+'">Queen\'s Staircase</a> and Fort Fincastle — free to cheap.'],
+['4:30 PM','🚶','Walk back to the ship.'],
+['5:00 PM','⚓','<b>All aboard.</b> Ship departs 6:00 PM.']],
+maps:[['🗺️ Cabbage Beach',M('Cabbage Beach Paradise Island Bahamas')],['Ardastra Gardens',M('Ardastra Gardens Nassau'),1],['Queen\'s Staircase',M('Queens Staircase Nassau'),1]]},
+
+{date:'2026-12-15',n:'Day 3',d:'Dec 15',w:'Tue',port:'Great Stirrup Cay, Bahamas',hrs:'7:00 AM–3:00 PM · aboard by 2:00 PM',tags:[['tp','Port'],['tb','Booked']],rows:[
+['7:00 AM','⚓','Ship docks at the new pier — no tender, so walk straight off.'],
+['7:15 AM','🚋','Off the ship early; take the tram straight to Great Tides Waterpark.'],
+['7:30 AM','🌊','<b>Great Tides Waterpark</b> (booked) — slides, 10- and 15-foot cliff jumps, and the river while lines are short. Towels and lockers included.'],
+['11:30 AM','🌮','Lunch on the island.'],
+['12:30 PM','🏖️','An hour on a quieter beach — walk past the first beach by the pier.'],
+['1:30 PM','🚢','Back aboard.'],
+['2:00 PM','⚓','<b>All aboard.</b> Ship departs 3:00 PM.']]},
+
+{date:'2026-12-16',n:'Day 4',d:'Dec 16',w:'Wed',sea:1,port:'At sea',hrs:'Sea day',tags:[['tsd','Sea day']],rows:[
+['All day','🌅','Rest day on the ship.'],
+['Anytime','✅','Confirm the Cozumel dolphin booking if it isn\'t done yet.'],
+['Evening','🎒','Pack a Grand Cayman bag: water shoes for Starfish Point, snorkel masks, reef-safe sunscreen, small U.S. bills for taxis.']]},
+
+{date:'2026-12-17',n:'Day 5',d:'Dec 17',w:'Thu',port:'George Town, Grand Cayman',hrs:'7:00 AM–4:00 PM · on a tender by 2:30 PM',tags:[['tp','Port'],['tb','Booked']],rows:[
+['7:00 AM','⛴️','Tender to George Town.'],
+['8:30 AM','📍','Be at the meeting point: George Town Cruise Port, Port Authority, 45A Harbour Dr. Allow time for the tender ride (about 15 minutes) and lines.'],
+['9:00 AM','🐟','<b><a href="https://www.viator.com/tours/George-Town/Stingray-City-and-Snorkel-Tour-in-Grand-Cayman/d50496-6681P3">Stingray Sandbar, Snorkeling &amp; Starfish Point (small groups)</a></b> — booked, paid $181.44 for 3. Stingray City, a reef snorkel and Starfish Point; about 3½ hours.'],
+['⚠️','🌊','If rough seas move the tenders to Spotts Bay, contact the operator about the pickup point.','w'],
+['~12:30 PM','🚕','Taxi to Camana Bay, about $20–$25 per taxi. Agree on the fare first (CI:GO app).'],
+['12:45 PM','🛍️','<b><a href="'+M('Camana Bay Grand Cayman')+'">Camana Bay</a></b> — lunch and shops.'],
+['1:30 PM','🏖️','Walk across to Seven Mile Beach for a swim.'],
+['2:15 PM','🚕','Taxi back to the tender pier. Eden Rock is a short walk from the pier if you have extra time.'],
+['2:30 PM','⚓','<b>On a tender back</b> — the last-tender line gets long. Ship departs 4:00 PM.']],
+maps:[['🗺️ Camana Bay',M('Camana Bay Grand Cayman')],['Safehaven Marina',M('Safehaven Marina Grand Cayman'),1]]},
+
+{date:'2026-12-18',n:'Day 6',d:'Dec 18',w:'Fri',port:'Cozumel, Mexico',hrs:'10:00 AM–7:00 PM · aboard by 6:00 PM',tags:[['tp','Port'],['tb','Booked']],rows:[
+['10:00 AM','⚓','Ship arrives. Be near the gangway early — you need to check in at 10:30.'],
+['~10:10 AM','🚕','Taxi to Chankanaab park — a few minutes from the piers.'],
+['10:30 AM','📍','<b>Check in 30 minutes early</b> at Dolphin Discovery, Carr. Costera Sur Km 9.5, Parque Nacional Chankanaab. Bring your own towels (no towel service).','w'],
+['11:00 AM','🐬','<b>Dolphin Royal Connection</b> — booked for 3, $329.55. Swim with two dolphins, plus a sea lion presentation and manatee meet-and-greet.'],
+['12:30 PM','🌯','Lunch in the park.'],
+['1:30 PM','🤿','<b>Chankanaab Marine Park Beginner Scuba Dive</b> — booked for 3, $147.33 (charged Dec 15). About 2 hours, in the same park: no taxi needed. Bring about $33 cash for the marine park fee (about $11 each).'],
+['⚠️','📋','Expect a medical questionnaire at check-in. No alcohol before the dive.','w'],
+['3:30 PM','🏖️','Relax on the park beach with the loungers.'],
+['5:00 PM','🚕','Taxi back to the ship — a few minutes from the piers.'],
+['6:00 PM','⚓','<b>All aboard.</b> Ship departs 7:00 PM.']],
+note:'Bring reef-safe sunscreen (required at Mexican marine parks) and cash for taxis. Phones aren\'t allowed during the dolphin swim; photos are sold on site.',
+maps:[['🗺️ Chankanaab',M('Chankanaab Park Cozumel')]]},
+
+{date:'2026-12-19',n:'Day 7',d:'Dec 19',w:'Sat',sea:1,port:'At sea',hrs:'Sea day',tags:[['tsd','Sea day']],rows:[
+['All day','🌅','Last full day on the ship.'],
+['Evening','🧳','Pack, put out luggage tags, and review your onboard account.']]},
+
+{date:'2026-12-20',n:'Day 8',d:'Dec 20',w:'Sun',port:'Port Canaveral, FL — disembark',hrs:'Arrives in the morning',tags:[['tp','Port']],rows:[
+['Morning','🏠','Disembark at the time on your luggage tags or in the app.']],
+maps:[['🗺️ Port Canaveral',M('Port Canaveral Cruise Terminal')]]}
 ];
-function tog(id){document.getElementById(id).classList.toggle('open');}
-function initDays(){
-  const today=new Date();today.setHours(0,0,0,0);
-  tripDays.forEach(({id,date})=>{
-    const d=new Date(date);
-    if(d.getTime()===today.getTime()){
-      const dd=document.getElementById('dd'+id.slice(1));
-      if(dd)dd.classList.add('today-box');
-    }
-  });
-}
-initDays();
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+const now=new Date();
+const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const openIdx=-1;
+
+const rowHtml=r=>{const cls=r[3]==='w'?' class="mr"':r[3]==='o'?' class="or"':'';return `<tr${cls}><td class="ti">${r[0]}</td><td class="ic">${r[1]}</td><td class="dc">${r[2]}</td></tr>`};
+document.getElementById('sched').innerHTML=days.map((x,i)=>`
+<div class="day${i===openIdx?' open':''}" id="d${i}">
+<button class="day-hdr" type="button" aria-expanded="${i===openIdx}" data-i="${i}">
+<span class="dd${x.sea?' S':''}${x.date===today?' today':''}"><span class="dl">${x.n}</span><span class="dn">${x.d}</span><span class="dw">${x.w}</span></span>
+<span class="dt"><span class="dti"><span class="dtx" style="display:block">${x.port}</span><span class="hrs" style="display:block">${x.hrs}</span><span class="tags">${x.tags.map(t=>`<span class="tag ${t[0]}">${t[1]}</span>`).join('')}</span></span><span class="cv">▾</span></span>
+</button>
+<div class="db"><table class="tbl">${x.rows.map(rowHtml).join('')}${x.note?`<tr class="nr"><td colspan="3">${x.note}</td></tr>`:''}</table>
+${x.maps?`<div class="mpr">${x.maps.map(m=>`<a class="mb${m[2]?' s':''}" href="${m[1]}">${m[0]}</a>`).join('')}</div>`:''}</div>
+</div>`).join('');
+
+document.getElementById('sched').addEventListener('click',e=>{
+  const b=e.target.closest('.day-hdr');if(!b)return;
+  const d=b.parentElement;d.classList.toggle('open');b.setAttribute('aria-expanded',d.classList.contains('open'));
+});
+
 }
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
 </body>
 </html>
